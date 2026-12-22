@@ -31,6 +31,7 @@
 import type { CapabilityConfig, EcoTarget, Risk, Surface } from './types.js'
 import { validateAgentSurface, AGENT_PROTOCOL_VERSION } from './agent.js'
 import { validatePieces } from './pieces.js'
+import { MAP_PATH } from './map.js'
 import type { AgentAction } from './agent.js'
 import type { PiecesConfig } from './pieces.js'
 
@@ -55,6 +56,8 @@ export interface VAIAManifest {
     query_endpoint?: string | undefined
   } | undefined
   pieces?: PiecesConfig | undefined
+  /** Ruta interna donde la app sirve su mapa (VaiaMap). */
+  map_endpoint?: string | undefined
   permissions: string[]
   risk: Risk
   has_own_auth: boolean
@@ -100,6 +103,10 @@ export function defineCapability(config: CapabilityConfig): CapabilityConfig {
     }
   }
 
+  if (config.map?.endpoint !== undefined && (!config.map.endpoint.startsWith('/') || config.map.endpoint.startsWith('//'))) {
+    throw new Error(`[@vaia/sdk] defineCapability: 'map.endpoint' debe ser una ruta interna (empieza con «/»).`)
+  }
+
   if (config.agent) {
     const errores = validateAgentSurface(config.agent)
     if (errores.length > 0) {
@@ -136,6 +143,7 @@ export function toManifest(config: CapabilityConfig): VAIAManifest {
     // Las piezas viajan al manifest: el portal necesita mostrar qué autoridad
     // pide una capacidad ANTES de que alguien la instale.
     pieces:           config.pieces,
+    map_endpoint:     config.map ? (config.map.endpoint ?? MAP_PATH) : undefined,
     permissions:      config.permissions,
     risk:             config.risk,
     has_own_auth:     config.has_own_auth ?? false,

@@ -46,6 +46,11 @@ export type {
   PiecesConfig,
 } from './pieces.js'
 
+// ─── Mapa: espacio → módulos → componentes ───────────────────────────────────
+// Para que una plataforma abra tu app entera, un módulo o un componente suelto.
+export { MAP_SCHEMA, MAP_PATH, EMBED_PARAM, MAP_AUDIENCES, validateMap, defineMap, mapFor, embedPath, isEmbedded } from './map.js'
+export type { VaiaMap, MapModule, MapComponent, MapAudience, MapForm, MapConfig } from './map.js'
+
 // ─── Capacidades que CORREN ──────────────────────────────────────────────────
 // El resto del SDK declara y valida; esto ejecuta. Las tres formas de tener una
 // capacidad —tuya, de un proyecto existente, o de código abierto vía MCP— se

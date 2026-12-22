@@ -1,5 +1,6 @@
 import type { PiecesConfig } from './pieces.js'
 import type { AgentSurfaceConfig } from './agent.js'
+import type { MapConfig } from './map.js'
 
 // ─── Core enums ───────────────────────────────────────────────────────────────
 
@@ -189,6 +190,11 @@ export interface CapabilityConfig {
    * personalidades y modalidades. Con su autoridad y su evidencia. Ver pieces.ts.
    */
   pieces?: PiecesConfig | undefined
+  /**
+   * Dónde sirve tu app su mapa (espacio → módulos → componentes) para que una
+   * plataforma pueda abrir cada parte por separado. Ver map.ts.
+   */
+  map?: MapConfig | undefined
   permissions: string[]
   risk: Risk
   description?: string | undefined

@@ -5,6 +5,28 @@ Este paquete sigue [SemVer](https://semver.org/lang/es/).
 
 ---
 
+## [0.15.0] — 2026-12-21
+
+### Añadido — el mapa de una app: espacio → módulos → componentes
+
+Para que una plataforma (Gandia hoy) abra tu app entera, un módulo o un
+componente suelto **dentro de su propia pantalla**, sin adivinar nada.
+
+- `VaiaMap` (`schema: 'vaia.map/1'`): el espacio (con su entrada), sus módulos y
+  los componentes de cada módulo. Cada componente dice en qué ruta interna se
+  abre solo él (`abrir`), si es tarjeta o pantalla (`forma`) y para quién es
+  (`para`: empresa, escuela, organización, gobierno, salud o persona).
+- `defineMap()` y `validateMap()`: un mapa mal hecho (ruta externa, id
+  repetido, audiencia inventada) revienta en el escritorio, no frente al usuario.
+- `mapFor(mapa, audiencia)`: lo que le toca ver a cada institución, con sus nombres.
+- `embedPath()` / `isEmbedded()` / `EMBED_PARAM`: la plataforma abre con
+  `vaia_embed=1` y la app se pinta sin su menú ni su barra.
+- `defineCapability({ map: { endpoint } })` → `map_endpoint` en el manifest.
+  Por defecto el mapa se sirve en `MAP_PATH` (`/api/vaia/mapa`).
+
+El mapa es un catálogo, nunca datos de nadie; `para` es una pista para no
+mostrar lo que no aplica. La autoridad sigue siendo la app al abrir cada parte.
+
 ## [0.14.0] — 2026-09-14
 
 ### Cambiado — escribir ya no te saca del modo voz (corrige 0.13.0)
